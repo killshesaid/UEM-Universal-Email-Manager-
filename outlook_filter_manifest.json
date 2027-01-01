@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Outlook Email Browser",
+  "version": "1.0",
+  "description": "Advanced email browser and bulk filter creator for Outlook",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://outlook.live.com/*",
+    "*://outlook.office.com/*",
+    "*://outlook.office365.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://outlook.live.com/*",
+        "*://outlook.office.com/*", 
+        "*://outlook.office365.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Outlook Email Browser"
+  }
+}
