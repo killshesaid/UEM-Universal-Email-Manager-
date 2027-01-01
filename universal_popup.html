@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 0;
+      margin: 0;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      overflow: hidden;
+    }
+    
+    .header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+    }
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .title {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+    
+    .content {
+      padding: 20px;
+      background: white;
+      color: #333;
+    }
+    
+    .platform-status {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-left: 4px solid #17a2b8;
+    }
+    
+    .platform-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .platform-url {
+      font-size: 12px;
+      color: #666;
+      word-break: break-all;
+    }
+    
+    .toggle-section {
+      margin-bottom: 20px;
+    }
+    
+    .toggle-button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .toggle-button.active {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+    
+    .toggle-button.inactive {
+      background: linear-gradient(135deg, #6c757d, #495057);
+      color: white;
+      box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+    }
+    
+    .toggle-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    
+    .status-indicator.active {
+      background: #28a745;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+    }
+    
+    .status-indicator.inactive {
+      background: #6c757d;
+    }
+    
+    .instructions {
+      background: #e9ecef;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    
+    .instructions strong {
+      color: #495057;
+    }
+    
+    .shortcuts {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    
+    .shortcut-key {
+      background: #495057;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+    
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    
+    .supported-platforms {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .supported-platforms h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #495057;
+    }
+    
+    .platform-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+    
+    .platform-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      color: #666;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-radius: 50%;
+      border-top-color: #667eea;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo" id="platform-logo">📧</div>
+    <h1 class="title">Universal Email Manager</h1>
+    <p class="subtitle">Smart filtering for all email platforms</p>
+  </div>
+  
+  <div class="content">
+    <div id="loading" class="loading">
+      <div class="loading-spinner"></div>
+      <p>Detecting email platform...</p>
+    </div>
+    
+    <div id="main-content" style="display: none;">
+      <div class="platform-status">
+        <div class="platform-name">
+          <span id="platform-icon">📧</span>
+          <span id="platform-name">Detecting...</span>
+        </div>
+        <div class="platform-url" id="platform-url">Loading...</div>
+      </div>
+      
+      <div class="toggle-section">
+        <button id="toggle-button" class="toggle-button inactive">
+          <div class="status-indicator inactive" id="status-indicator"></div>
+          <span id="toggle-text">Activate Email Manager</span>
+        </button>
+      </div>
+      
+      <div id="instructions" class="instructions" style="display: none;">
+        <strong>How to use:</strong><br>
+        1. Emails will be automatically detected<br>
+        2. Select unwanted emails using checkboxes<br>
+        3. Use the floating panel to create filters<br>
+        4. Rules will be created for your platform
+      </div>
+      
+      <div class="shortcuts">
+        <strong>Keyboard Shortcut:</strong><br>
+        Press <span class="shortcut-key">Ctrl+Shift+E</span> to toggle
+      </div>
+      
+      <div id="error-section" style="display: none;">
+        <div class="error-message" id="error-message">
+          Unsupported platform detected.
+        </div>
+      </div>
+      
+      <div class="supported-platforms">
+        <h4>📍 Supported Platforms:</h4>
+        <div class="platform-list">
+          <div class="platform-item">📧 Gmail</div>
+          <div class="platform-item">📨 Outlook</div>
+          <div class="platform-item">💌 Yahoo Mail</div>
+          <div class="platform-item">📮 Hotmail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
