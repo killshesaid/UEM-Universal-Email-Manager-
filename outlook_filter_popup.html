@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: #0078d4;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin: 4px 0 0 0;
+    }
+    
+    .instructions {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    
+    .instructions strong {
+      color: #0078d4;
+    }
+    
+    .status {
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    
+    .status.active {
+      background: #e8f5e8;
+      color: #137333;
+      border: 1px solid #c6f6d5;
+    }
+    
+    .status.inactive {
+      background: #fce8e6;
+      color: #d93025;
+      border: 1px solid #fad2cf;
+    }
+    
+    .version {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📧</div>
+    <h1>Outlook Email Browser</h1>
+    <p class="subtitle">Advanced email filtering</p>
+  </div>
+  
+  <div class="instructions">
+    <strong>How to use:</strong><br><br>
+    1. Open Outlook in a tab<br>
+    2. Check boxes next to unwanted emails<br>
+    3. Use the blue panel to create rules<br>
+    4. Follow Outlook rule creation steps
+  </div>
+  
+  <div id="status" class="status">
+    <span id="status-text">Checking Outlook...</span>
+  </div>
+  
+  <div class="version">
+    Version 1.0
+  </div>
+  
+  <script>
+    // Check if user is on Outlook
+    chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+      const currentTab = tabs[0];
+      const statusEl = document.getElementById('status');
+      const statusText = document.getElementById('status-text');
+      
+      if (currentTab.url.includes('outlook.live.com') || 
+          currentTab.url.includes('outlook.office.com') || 
+          currentTab.url.includes('outlook.office365.com')) {
+        statusEl.className = 'status active';
+        statusText.textContent = '✓ Active on Outlook';
+      } else {
+        statusEl.className = 'status inactive';
+        statusText.textContent = '⚠ Please open Outlook first';
+      }
+    });
+  </script>
+</body>
+</html>
